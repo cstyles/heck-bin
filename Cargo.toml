@@ -1,0 +1,9 @@
+[package]
+name = "heck"
+version = "0.1.0"
+edition = "2021"
+description = "A CLI tool that wraps the `heck` library"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]

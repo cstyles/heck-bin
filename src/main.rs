@@ -6,8 +6,7 @@ fn main() {
     let case = read_case_from_args();
     let input = read_input_from_stdin();
     let output = convert(input, case);
-
-    println!("{output}");
+    print(output);
 }
 
 fn read_case_from_args() -> Case {
@@ -40,6 +39,13 @@ fn convert(string: String, case: Case) -> String {
         Case::Title => string.to_title_case(),
         Case::Train => string.to_train_case(),
         Case::UpperCamel => string.to_upper_camel_case(),
+    }
+}
+
+fn print(output: String) {
+    match std::io::stdout().is_terminal() {
+        true => println!("{output}"),
+        false => print!("{output}"),
     }
 }
 

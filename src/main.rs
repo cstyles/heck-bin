@@ -3,17 +3,22 @@ use std::io::{IsTerminal, Read};
 use heck::*;
 
 fn main() {
-    let case = read_case_from_args();
-    let input = read_input_from_stdin();
+    let (case, input) = parse_args();
     let output = convert(input, case);
     print(output);
 }
 
-fn read_case_from_args() -> Case {
-    match std::env::args().nth(1).as_deref() {
+fn parse_args() -> (Case, String) {
+    let mut args = std::env::args().skip(1);
+
+    let case = match args.next().as_deref() {
         Some(arg) => Case::from(arg),
         None => exit_with_error("Please provide a case to convert to."),
-    }
+    };
+
+    let input = args.next().unwrap_or_else(read_input_from_stdin);
+
+    (case, input)
 }
 
 fn read_input_from_stdin() -> String {
@@ -21,7 +26,7 @@ fn read_input_from_stdin() -> String {
     let mut input = String::new();
 
     if stdin.is_terminal() {
-        exit_with_error("stdin is a tty. Please pipe something in.");
+        exit_with_error("No input provided.");
     }
 
     stdin.read_to_string(&mut input).unwrap();

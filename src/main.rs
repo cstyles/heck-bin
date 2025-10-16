@@ -16,7 +16,10 @@ fn parse_args() -> (Case, String) {
         None => exit_with_error("Please provide a case to convert to."),
     };
 
-    let input = args.next().unwrap_or_else(read_input_from_stdin);
+    let input = match args.collect::<Vec<_>>().as_slice() {
+        [] => read_input_from_stdin(),
+        args => args.join(" "),
+    };
 
     (case, input)
 }

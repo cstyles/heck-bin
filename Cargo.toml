@@ -7,4 +7,4 @@ description = "A CLI tool that wraps the `heck` library"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-heck = "0.5"
+heck = { git = "https://github.com/cstyles/heck.git", branch = "sentence" }

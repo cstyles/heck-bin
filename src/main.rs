@@ -25,14 +25,8 @@ fn parse_args() -> (Case, String) {
 }
 
 fn read_input_from_stdin() -> String {
-    let mut stdin = std::io::stdin();
     let mut input = String::new();
-
-    if stdin.is_terminal() {
-        exit_with_error("No input provided.");
-    }
-
-    stdin.read_to_string(&mut input).unwrap();
+    std::io::stdin().read_to_string(&mut input).unwrap();
     input
 }
 
